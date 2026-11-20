@@ -48,3 +48,13 @@ target_link_libraries(MasterChain
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+# Offline testy: cmake -B build -DMASTERCHAIN_TESTS=ON && cmake --build build --target MasterChainTests
+option(MASTERCHAIN_TESTS "Build offline test harness" OFF)
+if(MASTERCHAIN_TESTS)
+    juce_add_console_app(MasterChainTests PRODUCT_NAME "MasterChainTests")
+    target_sources(MasterChainTests PRIVATE tests/PluginTests.cpp)
+    target_include_directories(MasterChainTests PRIVATE Source)
+    target_compile_definitions(MasterChainTests PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JucePlugin_Name="MasterChain")
+    target_link_libraries(MasterChainTests PRIVATE MasterChain juce::juce_audio_utils juce::juce_dsp)
+endif()
