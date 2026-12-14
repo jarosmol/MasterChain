@@ -101,3 +101,4 @@ VST3 mastering plugin (JUCE 8.0.4, C++17, CMake), určený na Stereo Out v Cubas
 - 2026-11-18: spektrálny analyzér, GitHub Actions, push do `jarosmol/masterchain`, CI úspešné. Používateľ narazil na blokovanie zo strany Smart App Control.
 - 2026-11-19: analýza `DEFAULT-XAIR.cpr` a dokument s postupom úpravy šablóny.
 - 2026-11-20: CLAUDE.md, `tools/cpr_inspect.py`, testy v `tests/`.
+- 2026-12-14: vydaná verzia **v0.1.0** (tag + GitHub Release so zipmi pre Windows a macOS, bez prihlásenia). Release vytvára workflow pri tagu `v*`. Artifacty z bežného pushu vyžadujú prihlásenie na GitHub.
